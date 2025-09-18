@@ -94,30 +94,14 @@ public class LineConverter
     var dotnetType = isList
       ? GetListType(inputType)
       : inputType;
-    var tsType = string.Empty;
-
-    switch (dotnetType)
+    string? tsType = dotnetType switch
     {
-      case StringType:
-      case NullableStringType:
-        tsType = StringType;
-        break;
-
-      case IntType:
-      case NullableIntType:
-        tsType = NumberType;
-        break;
-
-      case LongType:
-      case NullableLongType:
-        tsType = NumberType;
-        break;
-
-      default:
-        tsType = dotnetType;
-        break;
-    }
-
+      StringType or NullableStringType => StringType,
+      IntType or NullableIntType => NumberType,
+      LongType or NullableLongType => NumberType,
+      _ => dotnetType,
+    };
+    
     return isList
       ? tsType + ArraySymbol
       : tsType;
